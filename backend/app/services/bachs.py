@@ -159,8 +159,8 @@ async def initiate_payment(
         "customer": customer,
         "reference": tx_ref,
         "metadata": {"tx_ref": tx_ref, "description": description[:200]},
-        "success_url": f"{settings.frontend_url}{redirect_path}?tx_ref={tx_ref}",
-        "cancel_url": f"{settings.frontend_url}{cancel_path}",
+        "success_url": f"{settings.site_url}{redirect_path}?tx_ref={tx_ref}",
+        "cancel_url": f"{settings.site_url}{cancel_path}",
         "expires_in_minutes": session_minutes or 60,
     }
     data = await _request("POST", "/v1/checkout-sessions", json=payload)

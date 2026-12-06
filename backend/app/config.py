@@ -24,7 +24,7 @@ class Settings(BaseSettings):
 
     # App
     app_env: str = "development"
-    frontend_url: str = "http://localhost:3000"   # several sites allowed, comma-separated
+    frontend_url: str = "http://localhost:3000"   # several sites allowed, comma-separated; the first is the main one
 
     # FYBSave takes no fee. A 3% charge for Bachs is added on top of every
     # payment (shown before the member pays), so the full amount goes into the
@@ -35,6 +35,12 @@ class Settings(BaseSettings):
     @property
     def is_production(self) -> bool:
         return self.app_env == "production"
+
+    @property
+    def site_url(self) -> str:
+        """The main website (first one in FRONTEND_URL), used in payment return links."""
+        first = self.frontend_url.split(",")[0].strip().rstrip("/")
+        return first or "http://localhost:3000"
 
     @property
     def allowed_origins(self) -> list[str]:
