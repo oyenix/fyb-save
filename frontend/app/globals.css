@@ -1,0 +1,227 @@
+/* File: frontend/app/globals.css */
+/* Art Deco "Gatsby" theme: midnight emerald, gold foil, fans and sunbursts. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-paper font-sans text-[16px] leading-relaxed text-ink antialiased;
+    /* Deco fan pattern, very faint */
+    background-image: radial-gradient(circle at 50% 100%, transparent 0 9px, rgba(212, 175, 55, 0.06) 9px 10px, transparent 10px 18px,
+        rgba(212, 175, 55, 0.05) 18px 19px, transparent 19px 27px, rgba(212, 175, 55, 0.04) 27px 28px, transparent 28px),
+      radial-gradient(120% 60% at 50% -10%, rgba(63, 181, 143, 0.10), transparent 60%);
+    background-size: 56px 28px, 100% 100%;
+    background-attachment: scroll, fixed;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+  ::selection {
+    @apply bg-brand text-paper;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand ring-offset-2 ring-offset-paper;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-content px-5 md:px-8;
+  }
+  .h1 {
+    @apply font-display text-[38px] font-semibold uppercase leading-[1.08] tracking-[0.02em] md:text-[64px];
+  }
+  .h2 {
+    @apply font-display text-[26px] font-semibold uppercase leading-[1.15] tracking-[0.03em] md:text-[36px];
+  }
+  .h3 {
+    @apply font-display text-lg font-semibold uppercase tracking-[0.06em] md:text-xl;
+  }
+  .num {
+    @apply font-display tabular-nums;
+  }
+  /* Small gold label with Deco rules either side */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 font-display text-[11px] font-semibold uppercase tracking-[0.32em] text-gold;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-6 bg-gradient-to-r from-transparent to-gold/70;
+  }
+
+  /* Gold foil text that slowly shimmers */
+  .foil {
+    background: linear-gradient(100deg, #9a6f24 0%, #f7e3a1 22%, #c9973f 42%, #fff4cc 52%, #b8862e 70%, #f2d486 88%, #9a6f24 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    @apply animate-shimmer;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply relative inline-flex h-12 select-none items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-[2px] px-7 font-display text-[13px] font-bold uppercase tracking-[0.18em] transition duration-200 disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-sm {
+    @apply h-10 px-4 text-[11px];
+  }
+  .btn-primary {
+    color: #1a1206;
+    background: linear-gradient(180deg, #f6e19c 0%, #d9b14c 45%, #b8892c 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+    @apply border border-[#f1d58a] shadow-pop hover:brightness-110;
+  }
+  .btn-primary::after {
+    content: "";
+    @apply pointer-events-none absolute inset-y-0 left-0 w-1/3 -skew-x-12 animate-sheen bg-gradient-to-r from-transparent via-white/40 to-transparent;
+  }
+  .btn-secondary {
+    @apply border border-gold/60 bg-transparent text-gold hover:bg-gold/10;
+  }
+  .btn-ghost {
+    @apply bg-transparent text-ink hover:bg-white/5;
+  }
+  .btn-danger {
+    @apply bg-danger text-paper hover:brightness-110;
+  }
+  .btn-danger-outline {
+    @apply border border-danger/60 bg-transparent text-danger hover:bg-danger/10;
+  }
+
+  /* Deco panel: gold hairline, inner frame and corner brackets */
+  .card {
+    --g: rgba(212, 175, 55, 0.75);
+    @apply relative rounded-[2px] border border-gold/25 shadow-card;
+    background: linear-gradient(180deg, #11272a 0%, #0d1f1d 100%);
+  }
+  .card::before {
+    content: "";
+    @apply pointer-events-none absolute inset-[6px] border border-gold/10;
+  }
+  .card::after {
+    content: "";
+    @apply pointer-events-none absolute inset-[3px];
+    background: linear-gradient(var(--g), var(--g)) top left / 16px 1.5px no-repeat,
+      linear-gradient(var(--g), var(--g)) top left / 1.5px 16px no-repeat,
+      linear-gradient(var(--g), var(--g)) top right / 16px 1.5px no-repeat,
+      linear-gradient(var(--g), var(--g)) top right / 1.5px 16px no-repeat,
+      linear-gradient(var(--g), var(--g)) bottom left / 16px 1.5px no-repeat,
+      linear-gradient(var(--g), var(--g)) bottom left / 1.5px 16px no-repeat,
+      linear-gradient(var(--g), var(--g)) bottom right / 16px 1.5px no-repeat,
+      linear-gradient(var(--g), var(--g)) bottom right / 1.5px 16px no-repeat;
+  }
+  .card-hover {
+    @apply transition duration-300 hover:-translate-y-0.5 hover:border-gold/50 hover:shadow-lift;
+  }
+
+  .label {
+    @apply mb-1.5 block font-display text-[12px] font-semibold uppercase tracking-[0.14em] text-gold;
+  }
+  .input {
+    @apply h-12 w-full rounded-[2px] border border-gold/25 bg-[#0a1a19] px-4 text-[15px] text-ink transition placeholder:text-muted/50 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20;
+  }
+  select.input option {
+    @apply bg-card text-ink;
+  }
+  textarea.input {
+    @apply h-auto min-h-[110px] py-3;
+  }
+  .input-error {
+    @apply border-danger focus:border-danger focus:ring-danger/20;
+  }
+  .field-error {
+    @apply mt-1.5 text-[13px] font-medium text-danger;
+  }
+  .helper {
+    @apply mt-1.5 text-[13px] text-muted;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-[2px] bg-white/5;
+  }
+
+  /* Small label (amount per person, deadline, ...) */
+  .sticker {
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-[2px] border px-3 py-1 font-display text-[11px] font-semibold uppercase tracking-[0.16em];
+  }
+
+  /* Gold rule with a diamond in the middle */
+  .ornament {
+    @apply flex items-center gap-3 text-gold;
+  }
+  .ornament::before,
+  .ornament::after {
+    content: "";
+    @apply h-px flex-1 bg-gradient-to-r from-transparent via-gold/70 to-transparent;
+  }
+
+  /* Round gold medallion for icons */
+  .emblem {
+    color: #1a1206;
+    background: radial-gradient(circle at 35% 30%, #fff1c1 0%, #e2bd5a 40%, #a87a26 100%);
+    box-shadow: 0 0 0 1px rgba(255, 236, 170, 0.6), 0 0 0 5px rgba(212, 175, 55, 0.12), 0 10px 30px -8px rgba(212, 175, 55, 0.6);
+    @apply flex items-center justify-center rounded-full;
+  }
+
+  /* Moving sheen on progress bars */
+  .sheen {
+    @apply relative overflow-hidden;
+  }
+  .sheen::after {
+    content: "";
+    @apply absolute inset-y-0 left-0 w-1/3 animate-sheen bg-gradient-to-r from-transparent via-white/35 to-transparent;
+  }
+}
+
+/* Sunburst rays behind a hero */
+.rays {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.rays::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 100%;
+  width: 2200px;
+  height: 2200px;
+  margin-left: -1100px;
+  margin-top: -1100px;
+  background: repeating-conic-gradient(from 0deg, rgba(212, 175, 55, 0.11) 0deg 2.5deg, transparent 2.5deg 10deg);
+  -webkit-mask-image: radial-gradient(circle, black 8%, transparent 55%);
+  mask-image: radial-gradient(circle, black 8%, transparent 55%);
+}
+
+/* Old class name kept for the landing hero */
+.bg-dots {
+  background: radial-gradient(60% 70% at 50% 100%, rgba(212, 175, 55, 0.14), transparent 70%);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,7 @@
+# File: backend/.dockerignore
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.git
