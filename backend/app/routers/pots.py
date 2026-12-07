@@ -15,7 +15,6 @@ from fpdf import FPDF
 
 from app.deps import CurrentUser, DbConn, OptionalUser
 from app.schemas import MyPots, PayRequest, PayResponse, PotCreate, PotDetail, PotMember, PotOut, WithdrawRequest
-from app.services.bachs import MIN_CHARGE_KOBO
 from app.services.money import (
     bank_names,
     kobo,
@@ -27,6 +26,8 @@ from app.services.money import (
     start_payout,
     uuid_or_404,
 )
+
+POT_MIN_KOBO = 100_000  # ₦1,000: smallest pot instalment
 
 router = APIRouter()
 
@@ -154,12 +155,18 @@ async def pay(pot_id: str, body: PayRequest, conn: DbConn, user: CurrentUser) ->
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail=f"You only have ₦{naira(remaining):,.2f} left to pay",
         )
-    left_after = remaining - amount
-    if 0 < left_after < MIN_CHARGE_KOBO:
-        # Bachs can't take less than ₦100 next time, so don't leave a tiny remainder.
+    if amount < POT_MIN_KOBO and amount != remaining:
+        # Below ₦1,000 is only allowed when it clears what's left.
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=f"That would leave less than ₦100. Pay the full ₦{naira(remaining):,.2f}, or at most ₦{naira(remaining - MIN_CHARGE_KOBO):,.2f}",
+            detail=f"The smallest instalment is ₦{naira(POT_MIN_KOBO):,.0f}",
+        )
+    left_after = remaining - amount
+    if 0 < left_after < POT_MIN_KOBO:
+        # Don't leave a remainder smaller than one instalment.
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=f"That would leave less than ₦{naira(POT_MIN_KOBO):,.0f}. Pay the full ₦{naira(remaining):,.2f}, or at most ₦{naira(remaining - POT_MIN_KOBO):,.2f}",
         )
     # Join the pot on the first instalment so you show up in the list.
     await conn.execute(

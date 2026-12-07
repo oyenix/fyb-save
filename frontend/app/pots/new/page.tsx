@@ -35,7 +35,7 @@ function NewPot() {
     const errs: Record<string, string> = {};
     if (form.title.trim().length < 2) errs.title = "Give the pot a name.";
     const a = Number(form.amount);
-    if (!(a >= 100)) errs.amount = "The amount must be at least ₦100.";
+    if (!(a >= 1000)) errs.amount = "The amount must be at least ₦1,000.";
     setErrors(errs);
     if (Object.keys(errs).length) return;
     setBusy(true);

@@ -8,6 +8,7 @@ from pydantic import BaseModel, EmailStr, Field, field_validator
 
 PHONE = r"^\+?[0-9]{10,15}$"
 MIN_PAYMENT = Decimal("100.00")  # Bachs won't take less than ₦100
+POT_MIN = Decimal("1000.00")    # smallest pot amount and smallest pot instalment
 
 
 # ── Auth ──────────────────────────────────────────────────────────────────────
@@ -150,8 +151,8 @@ class PotCreate(BaseModel):
     @field_validator("amount_naira")
     @classmethod
     def minimum(cls, v: Decimal) -> Decimal:
-        if v < MIN_PAYMENT:
-            raise ValueError(f"The amount must be at least ₦{MIN_PAYMENT:,.0f}")
+        if v < POT_MIN:
+            raise ValueError(f"The amount must be at least ₦{POT_MIN:,.0f}")
         return v
 
 

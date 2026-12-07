@@ -206,14 +206,15 @@ export default function PotPage() {
                     <ProgressBar value={myPct} color="bg-jade" className="mt-2 h-3" />
                   </>
                 )}
-                <p className="mt-3 text-sm text-muted">{naira(remaining)} left. Pay any amount from ₦100.</p>
+                <p className="mt-3 text-sm text-muted">{naira(remaining)} left. Pay any amount from ₦1,000.</p>
                 <div className="mt-4">
                   <PayForm
                     endpoint={`/pots/${p.id}/pay`}
                     max={remaining}
+                    min={1000}
                     button="Pay instalment"
                     quick={[
-                      ...(remaining >= 200 ? [{ label: "Half", amount: Math.round(remaining / 2) }] : []),
+                      ...(remaining >= 2000 ? [{ label: "Half", amount: Math.round(remaining / 2) }] : []),
                       { label: `All ${naira(remaining, 0)}`, amount: remaining },
                     ]}
                   />

@@ -29,12 +29,15 @@ export function PayForm({
   quick = [],
   label = "Amount (₦)",
   button = "Pay",
+  min = MIN,
 }: {
   endpoint: string;
   max?: number;
   quick?: { label: string; amount: number }[];
   label?: string;
   button?: string;
+  /** smallest payment allowed (₦100 for goals, ₦1,000 for pots) */
+  min?: number;
 }) {
   const feePct = useFeePercent();
   const [amount, setAmount] = useState("");
@@ -46,7 +49,9 @@ export function PayForm({
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!amount || !Number.isFinite(value) || value <= 0) return setError("Enter an amount.");
-    if (value < MIN && !(max != null && value === max)) return setError(`The smallest payment is ${naira(MIN, 0)}.`);
+    if (value < min && !(max != null && value === max)) return setError(`The smallest payment is ${naira(min, 0)}.`);
+    if (max != null && max - value > 0 && max - value < min)
+      return setError(`That would leave less than ${naira(min, 0)}. Pay all ${naira(max)}, or at most ${naira(max - min)}.`);
     if (max != null && value > max) return setError(`You only have ${naira(max)} left to pay.`);
     if (!/^\d+(\.\d{1,2})?$/.test(amount.trim())) return setError("Use at most 2 decimal places.");
     setBusy(true);
@@ -69,7 +74,7 @@ export function PayForm({
             id="pay-amount"
             type="number"
             inputMode="decimal"
-            min={MIN}
+            min={min}
             max={max}
             step="any"
             className={`input num pl-9 ${error ? "input-error" : ""}`}
